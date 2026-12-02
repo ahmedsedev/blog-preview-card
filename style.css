@@ -12,9 +12,19 @@
   --fw-medium: 500;
   --fw-extrabold: 800;
 
-  --fs-body: 1rem;
-  --fs-heading: 1.5rem;
-  --fs-sm: 0.875rem;
+  /* Mobil-First Typography */
+  --fs-xs: 0.75rem; /* 12px -> for badge & publish-date */
+  --fs-sm: 0.875rem; /* 14px -> for description & author */
+  --fs-heading: 1.25rem; /* 20px -> for h1 */
+  --card-max-w: 20.4375rem; /* 327px mobile card width */
+
+  /* Desktop Override (480px and up) */
+  @media (width >= 30rem) {
+    --fs-xs: 0.875rem; /* 14px */
+    --fs-sm: 1rem; /* 16px */
+    --fs-heading: 1.5rem; /* 24px */
+    --card-max-w: 24rem; /* 384px */
+  }
 
   /* Spacing & Borders */
   --space-2xs: 0.25rem; /* 4px */
@@ -34,7 +44,7 @@
 
 body {
   font-family: var(--ff-base);
-  min-height: 100vh;
+  min-height: 100svh;
   background-color: var(--clr-yellow);
   line-height: 1.5;
 }
@@ -43,12 +53,12 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 100vh;
+  min-height: 100svh;
   padding: var(--space-md);
 }
 
 .card {
-  width: min(100%, 24rem);
+  width: min(100%, var(--card-max-w));
   display: flex;
   flex-direction: column;
   background-color: var(--clr-white);
@@ -76,7 +86,7 @@ body {
 
 .badge {
   color: var(--clr-gray-950);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-xs);
   padding: var(--space-2xs) var(--space-sm);
   background-color: var(--clr-yellow);
   font-weight: var(--fw-extrabold);
@@ -85,7 +95,7 @@ body {
 
 .publish-date {
   color: var(--clr-gray-950);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-xs);
   font-weight: var(--fw-medium);
 }
 
@@ -106,7 +116,7 @@ body {
 
 .description {
   color: var(--clr-gray-500);
-  font-size: var(--fs-body);
+  font-size: var(--fs-sm);
 }
 
 .author {
@@ -119,13 +129,13 @@ body {
 .author img {
   width: 2rem;
   height: 2rem;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
 }
 
 .author span {
   color: var(--clr-gray-950);
-  font-size: var(--fs-sm);
+  font-size: 0.875rem;
   font-weight: var(--fw-extrabold);
-  border-radius: 50%;
-  object-fit: cover;
-  display: block;
 }
